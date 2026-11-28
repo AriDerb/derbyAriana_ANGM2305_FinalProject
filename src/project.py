@@ -6,6 +6,9 @@ def main():
 
     width = 600
     height = 1000
+    screen = pygame.display.set_mode((width, height))
+
+    pygame.display.set_caption("Cosmo")
 
 
 if __name__ == "__main__":
