@@ -11,6 +11,9 @@ def main():
 
     background_color = (25, 25, 45)
 
+    clock = pygame.time.Clock()
+    fps = 60
+
     running = True
 
     while running:
