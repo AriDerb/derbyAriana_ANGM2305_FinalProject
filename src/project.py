@@ -24,7 +24,16 @@ def main():
         screen.fill(background_color)
         pygame.display.flip()
 
+        clock.tick(fps)
+
     pygame.quit()
+
+def create_player(width, height):
+    player_width = 80
+    player_height = 80
+
+    player_x = (width - player_width) // 2
+    player_y = height - player_height -20
 
 
 
