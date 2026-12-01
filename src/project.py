@@ -14,6 +14,8 @@ def main():
     clock = pygame.time.Clock()
     fps = 60
 
+    player = create_player(width, height)
+
     running = True
 
     while running:
@@ -35,7 +37,9 @@ def create_player(width, height):
     player_x = (width - player_width) // 2
     player_y = height - player_height -20
 
+    player = pygame.Rect(player_x, player_y, player_width, player_height)
 
+    return player
 
 
 if __name__ == "__main__":
