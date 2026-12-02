@@ -104,5 +104,14 @@ def spawn_obstacle(obstacles, width):
 
     obstacles.append(obstacle)
 
+def move_obstacles(obstacles, height):
+    speed = 4
+
+    for obstacle in obstacles.copy():
+        obstacle.y += speed
+
+        if obstacle.top > height:
+            obstacles.remove(obstacle)
+
 if __name__ == "__main__":
     main()
