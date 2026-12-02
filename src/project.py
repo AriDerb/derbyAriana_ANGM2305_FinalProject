@@ -55,6 +55,12 @@ def move_player(player, width):
     if keys [pygame.K_RIGHT]:
         player.x += speed
 
+    if player.left <  0:
+        player.left = 0
+
+    if player.right > width:
+        player.right = width
+
 
 if __name__ == "__main__":
     main()
