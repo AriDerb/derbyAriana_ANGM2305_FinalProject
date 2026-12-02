@@ -45,6 +45,16 @@ def create_player(width, height):
 
     return player
 
+def move_player(player, width):
+    speed = 5
+    keys = pygame.key. get_pressed()
+
+    if keys[pygame.K_LEFT]:
+        player.x -= speed
+
+    if keys [pygame.K_RIGHT]:
+        player.x += speed
+
 
 if __name__ == "__main__":
     main()
