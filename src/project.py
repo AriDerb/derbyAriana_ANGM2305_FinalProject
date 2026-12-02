@@ -4,9 +4,12 @@ import random
 def main():
     pygame.init()
 
-    width = 600
-    height = 700
+    monitor = pygame.display.Info()
+
+    height = int(monitor.current_h * 0.85)
+    width = int(height * 0.6)
     screen = pygame.display.set_mode((width, height))
+
     pygame.display.set_caption("Cosmo")
 
     background_color = (25, 25, 45)
