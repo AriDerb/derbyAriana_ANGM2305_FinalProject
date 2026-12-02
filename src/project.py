@@ -18,8 +18,11 @@ def main():
     fps = 60
 
     player = create_player(width, height)
+
     projectiles = []
     obstacles = []
+    obstacle_timer = pygame.USEREVENT + 1
+    pygame.time.set_timer(obstacle_timer, 1000)
 
     running = True
 
