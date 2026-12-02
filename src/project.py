@@ -35,6 +35,9 @@ def main():
                 if event.key == pygame.K_SPACE:
                     shoot_projectile(player, projectiles)
 
+            elif event.type == obstacle_timer:
+                spawn_obstacle(obstacles, width)
+
         move_player(player, width)
 
         move_projectiles(projectiles)
