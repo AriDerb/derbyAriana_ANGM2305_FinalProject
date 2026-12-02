@@ -125,5 +125,11 @@ def move_obstacles(obstacles, height):
         if obstacle.top > height:
             obstacles.remove(obstacle)
 
+def check_collisions(projectiles, obstacles):
+    for projectile in projectiles.copy():
+        hit = projectile.collidelist(obstacles)
+
+        if hit != -1:
+
 if __name__ == "__main__":
     main()
