@@ -18,6 +18,7 @@ def main():
     fps = 60
 
     player = create_player(width, height)
+    projectiles = []
 
     running = True
 
@@ -26,10 +27,11 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
 
+        move_player(player, width)
+
         screen.fill(background_color)
         pygame.draw.rect(screen, (180, 150, 230), player)
         pygame.display.flip()
-
         clock.tick(fps)
 
     pygame.quit()
@@ -60,6 +62,14 @@ def move_player(player, width):
 
     if player.right > width:
         player.right = width
+
+def shoot_projectile(player, projectiles):
+    projectile_width = 10
+    projectile_height = 20
+
+
+    
+
 
 
 if __name__ == "__main__":
