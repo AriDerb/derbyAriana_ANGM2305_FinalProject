@@ -36,11 +36,17 @@ def main():
 
         move_projectiles(projectiles)
 
+        move_obstacles(obstacles, height)
+
         screen.fill(background_color)
         pygame.draw.rect(screen, (180, 150, 230), player)
 
         for projectile in projectiles:
             pygame.draw.rect(screen, (255, 255, 150), projectile)
+
+        for obstacle in obstacles:
+            pygame.draw.rect(screen,(220, 100, 100), obstacle)
+
         pygame.display.flip()
         clock.tick(fps)
 
