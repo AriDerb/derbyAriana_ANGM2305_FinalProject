@@ -5,7 +5,7 @@ def main():
     pygame.init()
 
     width = 600
-    height = 1000
+    height = 700
     screen = pygame.display.set_mode((width, height))
     pygame.display.set_caption("Cosmo")
 
@@ -24,6 +24,7 @@ def main():
                 running = False
 
         screen.fill(background_color)
+        pygame.draw.rect(screen, (180, 150, 230), player)
         pygame.display.flip()
 
         clock.tick(fps)
