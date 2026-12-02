@@ -27,6 +27,10 @@ def main():
             if event.type == pygame.QUIT:
                 running = False
 
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_SPACE:
+                    shoot_projectile(player, projectiles)
+
         move_player(player, width)
 
         screen.fill(background_color)
