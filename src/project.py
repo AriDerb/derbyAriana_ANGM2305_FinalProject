@@ -78,7 +78,11 @@ def shoot_projectile(player, projectiles):
 
     projectiles.append(projectile)
     
+def move_projectiles(projectiles):
+    speed = 8
 
+    for projectile in projectiles:
+        projectile.y -= speed
 
 
 if __name__ == "__main__":
