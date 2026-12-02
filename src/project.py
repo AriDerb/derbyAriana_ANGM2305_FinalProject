@@ -22,13 +22,16 @@ def main():
     health = 3
     font = pygame.font.Font(None, 36)
 
+    projectiles = []
+    obstacles = []
     collectibles = []
     score = 0
 
-    projectiles = []
-    obstacles = []
     obstacle_timer = pygame.USEREVENT + 1
     pygame.time.set_timer(obstacle_timer, 1000)
+
+    collectible_timer = pygame.USEREVENT + 2
+    pygame.time.set_timer(collectible_timer,2000)
 
     running = True
 
