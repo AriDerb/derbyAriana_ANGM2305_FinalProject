@@ -180,5 +180,14 @@ def move_collectibles(collectibles, height):
         if collectible.top > height:
             collectibles.remove(collectible)
 
+def check_collectible_collision(player, collectibles, score):
+    hit = player.collidelist(collectibles)
+
+    if hit != -1:
+        score += 1
+        collectibles.pop(hit)
+
+    return score
+
 if __name__ == "__main__":
     main()
