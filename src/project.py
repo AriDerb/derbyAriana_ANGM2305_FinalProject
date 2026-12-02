@@ -130,6 +130,8 @@ def check_collisions(projectiles, obstacles):
         hit = projectile.collidelist(obstacles)
 
         if hit != -1:
+            projectiles.remove(projectile)
+            obstacles.pop(hit)
 
 if __name__ == "__main__":
     main()
