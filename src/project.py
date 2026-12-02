@@ -22,6 +22,9 @@ def main():
     health = 3
     font = pygame.font.Font(None, 36)
 
+    collectibles = []
+    score = 0
+
     projectiles = []
     obstacles = []
     obstacle_timer = pygame.USEREVENT + 1
@@ -147,6 +150,13 @@ def check_player_collision(player, obstacles, health):
         obstacles.pop(hit)
 
     return health
+
+def spawn_collectible(collectibles, width):
+    collectible_width = 30
+    collectible_height = 30
+
+    collectible_x = random.randint(0, width - collectible_width)
+    collectible_y = -collectible_height
 
 if __name__ == "__main__":
     main()
