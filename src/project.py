@@ -47,6 +47,9 @@ def main():
             elif event.type == obstacle_timer:
                 spawn_obstacle(obstacles, width)
 
+            elif event.type == collectible_timer:
+                spawn_collectible(collectibles, width)
+
         move_player(player, width)
         move_projectiles(projectiles)
         move_obstacles(obstacles, height)
