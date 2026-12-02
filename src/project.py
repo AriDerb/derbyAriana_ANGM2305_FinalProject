@@ -20,6 +20,8 @@ def main():
     player = create_player(width, height)
 
     health = 3
+    font = pygame.font.Font(None, 36)
+
     projectiles = []
     obstacles = []
     obstacle_timer = pygame.USEREVENT + 1
@@ -53,6 +55,9 @@ def main():
 
         for obstacle in obstacles:
             pygame.draw.rect(screen,(220, 100, 100), obstacle)
+
+        health_text = font.render(f"Health: {health}", True, (255, 255, 255))
+        screen.blit(health_text, (10,10))
 
         pygame.display.flip()
         clock.tick(fps)
