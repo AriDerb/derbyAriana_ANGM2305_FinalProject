@@ -56,6 +56,7 @@ def main():
         move_collectibles(collectibles, height)
         check_collisions(projectiles, obstacles)
         health = check_player_collision(player, obstacles, health)
+        score = check_collectible_collision(player, collectibles, score)
 
         screen.fill(background_color)
         pygame.draw.rect(screen, (180, 150, 230), player)
@@ -71,6 +72,10 @@ def main():
 
         health_text = font.render(f"Health: {health}", True, (255, 255, 255))
         screen.blit(health_text, (10,10))
+
+        score_text = font.render(f"Score: {score}", True, (255, 255, 255))
+        score_x = width - score_text.get_width() - 10
+        screen.blit(score_text,(score_x, 10))
 
         pygame.display.flip()
         clock.tick(fps)
