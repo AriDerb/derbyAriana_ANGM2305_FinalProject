@@ -33,8 +33,13 @@ def main():
 
         move_player(player, width)
 
+        move_projectiles(projectiles)
+
         screen.fill(background_color)
         pygame.draw.rect(screen, (180, 150, 230), player)
+
+        for projectile in projectiles:
+            pygame.draw.rect(screen, (255, 255, 150), projectile)
         pygame.display.flip()
         clock.tick(fps)
 
