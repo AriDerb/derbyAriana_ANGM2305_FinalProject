@@ -98,6 +98,11 @@ def spawn_obstacle(obstacles, width):
     obstacle_height = 60
 
     obstacle_x = random.randint(0, width - obstacle_width)
+    obstacle_y = -obstacle_height
+
+    obstacle = pygame.Rect(obstacle_x, obstacle_y, obstacle_width, obstacle_height)
+
+    obstacles.append(obstacle)
 
 if __name__ == "__main__":
     main()
