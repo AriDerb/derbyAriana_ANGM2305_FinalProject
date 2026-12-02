@@ -19,6 +19,7 @@ def main():
 
     player = create_player(width, height)
 
+    health = 3
     projectiles = []
     obstacles = []
     obstacle_timer = pygame.USEREVENT + 1
@@ -39,10 +40,10 @@ def main():
                 spawn_obstacle(obstacles, width)
 
         move_player(player, width)
-
         move_projectiles(projectiles)
-
         move_obstacles(obstacles, height)
+        check_collisions(projectiles, obstacles)
+        health = check_player_collision(player, obstacles, health)
 
         screen.fill(background_color)
         pygame.draw.rect(screen, (180, 150, 230), player)
@@ -132,6 +133,15 @@ def check_collisions(projectiles, obstacles):
         if hit != -1:
             projectiles.remove(projectile)
             obstacles.pop(hit)
+
+def check_player_collision(player, obstacles, health):
+    hit = player.collidelist(obstacles)
+
+    if hit != -1:
+        health -= 1
+        obstacles.pop(hit)
+
+    return health
 
 if __name__ == "__main__":
     main()
