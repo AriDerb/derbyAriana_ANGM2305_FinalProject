@@ -158,5 +158,14 @@ def spawn_collectible(collectibles, width):
     collectible_x = random.randint(0, width - collectible_width)
     collectible_y = -collectible_height
 
+    collectible = pygame.Rect(collectible_x, collectible_y, collectible_width, collectible_height)
+    collectibles.append(collectible)
+
+def move_collectibles(collectibles, height):
+    speed = 3
+
+    for collectible in collectibles.copy():
+        collectible.y += speed
+
 if __name__ == "__main__":
     main()
