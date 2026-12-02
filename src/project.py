@@ -19,6 +19,7 @@ def main():
 
     player = create_player(width, height)
     projectiles = []
+    obstacles = []
 
     running = True
 
@@ -89,9 +90,14 @@ def move_projectiles(projectiles):
     for projectile in projectiles.copy():
         projectile.y -= speed
 
-    if projectile.bottom < 0:
-        projectiles.remove(projectile)
+        if projectile.bottom < 0:
+            projectiles.remove(projectile)
 
+def spawn_obstacle(obstacles, width):
+    obstacle_width = 60
+    obstacle_height = 60
+
+    obstacle_x = random.randint(0, width - obstacle_width)
 
 if __name__ == "__main__":
     main()
