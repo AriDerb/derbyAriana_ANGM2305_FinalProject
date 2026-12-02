@@ -47,6 +47,7 @@ def main():
         move_player(player, width)
         move_projectiles(projectiles)
         move_obstacles(obstacles, height)
+        move_collectibles(collectibles, height)
         check_collisions(projectiles, obstacles)
         health = check_player_collision(player, obstacles, health)
 
@@ -166,6 +167,9 @@ def move_collectibles(collectibles, height):
 
     for collectible in collectibles.copy():
         collectible.y += speed
+
+        if collectible.top > height:
+            collectibles.remove(collectible)
 
 if __name__ == "__main__":
     main()
