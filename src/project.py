@@ -67,7 +67,12 @@ def shoot_projectile(player, projectiles):
     projectile_width = 10
     projectile_height = 20
 
+    projectile_x = player.centerx - projectile_width // 2
+    projectile_y = player.top - projectile_height
 
+    projectile = pygame.Rect(projectile_x, projectile_y, projectile_width, projectile_height)
+
+    projectiles.append(projectile)
     
 
 
