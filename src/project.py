@@ -21,7 +21,9 @@ def main():
 
     health = 3
     game_over = False
+
     font = pygame.font.Font(None, 36)
+    game_over_font = pygame.font.Font(None, 72)
 
     projectiles = []
     obstacles = []
@@ -81,6 +83,11 @@ def main():
         score_text = font.render(f"Score: {score}", True, (255, 255, 255))
         score_x = width - score_text.get_width() - 10
         screen.blit(score_text,(score_x, 10))
+
+        if game_over:
+            game_over_text = game_over_font.render("GAME OVER", True, (255, 255, 255))
+            game_over_rect = game_over_text.get_rect(center=(width // 2, height // 2))
+            screen.blit(game_over_text, game_over_rect)
 
         pygame.display.flip()
         clock.tick(fps)
