@@ -42,7 +42,7 @@ def main():
                 running = False
 
             elif event.type == pygame.KEYDOWN:
-                if event.key == pygame.K_SPACE:
+                if event.key == pygame.K_SPACE and game_over == False:
                     shoot_projectile(player, projectiles)
 
             elif event.type == obstacle_timer:
@@ -50,7 +50,7 @@ def main():
 
             elif event.type == collectible_timer:
                 spawn_collectible(collectibles, width)
-                
+
     if not game_over:
         move_player(player, width)
         move_projectiles(projectiles)
