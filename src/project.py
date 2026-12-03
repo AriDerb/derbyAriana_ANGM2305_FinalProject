@@ -47,22 +47,22 @@ def main():
                 if event.key == pygame.K_SPACE and game_over == False:
                     shoot_projectile(player, projectiles)
 
-            elif event.key == pygame.K_r and game_over:
-                health = 3
-                score = 0
-                game_over = False
+                elif event.key == pygame.K_r and game_over:
+                    health = 3
+                    score = 0
+                    game_over = False
 
-                projectiles.clear()
-                obstacles.clear()
-                collectibles.clear()
+                    projectiles.clear()
+                    obstacles.clear()
+                    collectibles.clear()
 
-                player = create_player(width, height)
+                    player = create_player(width, height)
 
-            elif event.type == obstacle_timer and game_over == False:
-                spawn_obstacle(obstacles, width)
+                elif event.type == obstacle_timer and game_over == False:
+                    spawn_obstacle(obstacles, width)
 
-            elif event.type == collectible_timer and  game_over == False:
-                spawn_collectible(collectibles, width)
+                elif event.type == collectible_timer and  game_over == False:
+                    spawn_collectible(collectibles, width)
 
     if not game_over:
         move_player(player, width)
