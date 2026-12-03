@@ -20,6 +20,7 @@ def main():
     player = create_player(width, height)
 
     health = 3
+    game_over = False
     font = pygame.font.Font(None, 36)
 
     projectiles = []
@@ -49,7 +50,8 @@ def main():
 
             elif event.type == collectible_timer:
                 spawn_collectible(collectibles, width)
-
+                
+    if not game_over:
         move_player(player, width)
         move_projectiles(projectiles)
         move_obstacles(obstacles, height)
@@ -57,6 +59,9 @@ def main():
         check_collisions(projectiles, obstacles)
         health = check_player_collision(player, obstacles, health)
         score = check_collectible_collision(player, collectibles, score)
+
+        if health <= 0:
+            game_over = True
 
         screen.fill(background_color)
         pygame.draw.rect(screen, (180, 150, 230), player)
