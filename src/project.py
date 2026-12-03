@@ -51,9 +51,12 @@ def main():
                 health = 3
                 score = 0
                 game_over = False
+
                 projectiles.clear()
                 obstacles.clear()
                 collectibles.clear()
+
+                player = create_player(width, height)
 
             elif event.type == obstacle_timer and game_over == False:
                 spawn_obstacle(obstacles, width)
