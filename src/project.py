@@ -88,6 +88,9 @@ def main():
             game_over_text = game_over_font.render("GAME OVER", True, (255, 255, 255))
             game_over_rect = game_over_text.get_rect(center=(width // 2, height // 2))
             screen.blit(game_over_text, game_over_rect)
+            final_score_text = font.render(f"FINAL SCORE: {score}", True, (255, 255, 255))
+            final_score_rect = final_score_text.get_rect(center=(width // 2, height // 2+ 50))
+            screen.blit(final_score_text, final_score_rect)
 
         pygame.display.flip()
         clock.tick(fps)
