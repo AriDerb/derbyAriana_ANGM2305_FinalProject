@@ -45,10 +45,10 @@ def main():
                 if event.key == pygame.K_SPACE and game_over == False:
                     shoot_projectile(player, projectiles)
 
-            elif event.type == obstacle_timer:
+            elif event.type == obstacle_timer and game_over == False:
                 spawn_obstacle(obstacles, width)
 
-            elif event.type == collectible_timer:
+            elif event.type == collectible_timer and  game_over == False:
                 spawn_collectible(collectibles, width)
 
     if not game_over:
