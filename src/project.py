@@ -58,23 +58,23 @@ def main():
 
                     player = create_player(width, height)
 
-                elif event.type == obstacle_timer and game_over == False:
-                    spawn_obstacle(obstacles, width)
+            elif event.type == obstacle_timer and game_over == False:
+                spawn_obstacle(obstacles, width)
 
-                elif event.type == collectible_timer and  game_over == False:
-                    spawn_collectible(collectibles, width)
+            elif event.type == collectible_timer and  game_over == False:
+                spawn_collectible(collectibles, width)
 
-    if not game_over:
-        move_player(player, width)
-        move_projectiles(projectiles)
-        move_obstacles(obstacles, height)
-        move_collectibles(collectibles, height)
-        check_collisions(projectiles, obstacles)
-        health = check_player_collision(player, obstacles, health)
-        score = check_collectible_collision(player, collectibles, score)
+        if not game_over:
+            move_player(player, width)
+            move_projectiles(projectiles)
+            move_obstacles(obstacles, height)
+            move_collectibles(collectibles, height)
+            check_collisions(projectiles, obstacles)
+            health = check_player_collision(player, obstacles, health)
+            score = check_collectible_collision(player, collectibles, score)
 
-        if health <= 0:
-            game_over = True
+            if health <= 0:
+                game_over = True
 
         screen.fill(background_color)
         pygame.draw.rect(screen, (180, 150, 230), player)
