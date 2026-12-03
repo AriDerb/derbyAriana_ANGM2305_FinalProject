@@ -47,6 +47,14 @@ def main():
                 if event.key == pygame.K_SPACE and game_over == False:
                     shoot_projectile(player, projectiles)
 
+            elif event.key == pygame.K_r and game_over:
+                health = 3
+                score = 0
+                game_over = False
+                projectiles.clear()
+                obstacles.clear()
+                collectibles.clear()
+
             elif event.type == obstacle_timer and game_over == False:
                 spawn_obstacle(obstacles, width)
 
@@ -91,6 +99,10 @@ def main():
             final_score_text = font.render(f"FINAL SCORE: {score}", True, (255, 255, 255))
             final_score_rect = final_score_text.get_rect(center=(width // 2, height // 2+ 50))
             screen.blit(final_score_text, final_score_rect)
+
+            restart_text = font.render("Press R to Restart", True, (255, 255, 255))
+            restart_rect = restart_text.get_rect(center=(width // 2, height // 2 + 90))
+            screen.blit(restart_text, restart_rect)
 
         pygame.display.flip()
         clock.tick(fps)
